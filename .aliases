@@ -10,7 +10,7 @@ alias vim='nvim'
 # use vim with a bare minimum configuration
 alias vi='nvim --clean'
 
-alias n='vi ~/notes.md'
+alias n='vim ~/notes.md'
 
 # neovide
 alias v='neovide --frame none'

@@ -130,6 +130,9 @@ else
   PS1+='$(gitBranch)\n\$ '
 fi
 
+# used this to make DevContainers work in VSCode
+export BUILDX_BAKE_ENTITLEMENTS_FS=0
+
 # exercism.io
 ###############################################################################
 # bash completion
@@ -188,7 +191,33 @@ eval "$(fzf --bash 2> /dev/null)"
 source "${HOME}/.local/share/blesh/ble.sh" --noattach 2> /dev/null
 [[ ! ${BLE_VERSION-} ]] || ble-attach
 
+###################################################################
+# herdr: name the pane "<foreground-app> - <cwd>"
+###################################################################
+if [[ -n "${HERDR_PANE_ID:-}" ]] && command -v herdr &> /dev/null; then
+  __herdr_pane_name() {
+    herdr pane rename "$HERDR_PANE_ID" "$1 - ${PWD/#$HOME/\~}" &> /dev/null
+  }
+
+  # before a command runs: use the first word of the command line (nvim, lazygit, claude...)
+  __herdr_preexec() {
+    local cmd="${1%% *}"
+    __herdr_pane_name "${cmd##*/}"
+  }
+
+  # back at the prompt: the shell is the foreground app again
+  __herdr_precmd() {
+    __herdr_pane_name bash
+  }
+
+  blehook PREEXEC+=__herdr_preexec
+  blehook PRECMD+=__herdr_precmd
+fi
+###################################################################
+
 # Flyline - enhanced Bash experience
+# NOTE: too fancy for my taste.
+#
 # if [[ -f ~/.local/lib/libflyline.so ]]; then
 #   enable -f /home/meleu/.local/lib/libflyline.so flyline
 #   source ~/.flyline.sh
