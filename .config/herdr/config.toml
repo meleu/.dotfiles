@@ -20,7 +20,8 @@ auto_switch = false
 # Accepts: hex (#rrggbb), named colors, rgb(r,g,b), or panel_bg = "reset"
 [theme.custom]
 # Active tab is panel_bg text on the accent, so use ANSI black (as Omarchy does)
-panel_bg = "black"
+panel_bg = "reset"
+surface_dim = "black"
 
 # panel_bg = "reset"
 # accent = "#f5c2e7"

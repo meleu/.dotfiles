@@ -18,6 +18,7 @@ hl.unbind("SUPER + SHIFT + X") -- X
 hl.unbind("SUPER + SHIFT + ALT + X") -- X Compose
 hl.unbind("SUPER + SHIFT + SLASH") -- Password manager (1password)
 hl.unbind("SUPER + SHIFT + SPACE") -- Toggle top bar
+hl.unbind("SUPER + SHIFT + T") -- btop
 hl.unbind("SUPER + L") -- Toggle workspace layout
 hl.unbind("SUPER + K") -- Show Keybindings
 hl.unbind("SUPER + ALT + K") -- Tmux keybindings
@@ -26,6 +27,7 @@ hl.unbind("SUPER + CTRL + K") -- Herdr keybindings
 hl.unbind("SUPER + CTRL + L") -- Lock screen
 hl.unbind("SUPER + CTRL + H") -- Hardware???
 hl.unbind("SUPER + ALT + F") -- Maximize (full width)
+hl.unbind("SUPER + M") -- Minimize
 hl.unbind("SUPER + J") -- Window split vertical/horizontal
 hl.unbind("SUPER + O") -- Pop window out
 hl.unbind("SUPER + G") -- Toggle window grouping
@@ -64,8 +66,16 @@ o.bind("SUPER + SHIFT + O", "Obsidian", { launch = "obsidian", focus = "md.obsid
 -- rebind to match my muscle memory (coming from PopOS)
 -------------------------------------------------------
 
--- Tap SUPER alone to open the Omarchy menu.
-o.bind("SUPER + SUPER_L", "Omarchy menu (tap SUPER)", "omarchy-menu toggle", { release = true })
+-- Tap SUPER alone to open the Omacast menu
+-- https://github.com/typecraft-dev/oma-cast
+hl.unbind("SUPER + SPACE")
+o.bind("SUPER + SPACE", "omacast launcher", hl.dsp.global("omacast:toggle"), { submap_universal = true })
+-- While omacast is open it switches Hyprland to this submap, so Super+J/K reach the launcher.
+hl.define_submap("omacast", function()
+  hl.bind("SUPER + F24", hl.dsp.no_op()) -- a submap needs one bind to exist
+end)
+-- Blur behind the launcher under Glassy Windows.
+hl.layer_rule({ match = { namespace = "^omacast$" }, blur = true, ignore_alpha = 0.3 })
 
 -- focus movements
 --
